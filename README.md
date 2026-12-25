@@ -2,40 +2,49 @@
 
 # WhatsApp Link and Message Generator
 
-Create a click-to-chat link or QR for your business, with a ready message. Share it on Instagram, Google, flyers and your website.
+Create a click-to-chat link, QR code and website button.
 
 **Live tool:** https://tryonedigitallabsind.github.io/whatsapp-link-and-message-generator/
 
-![license](https://img.shields.io/badge/license-MIT-green) ![no install](https://img.shields.io/badge/install-none-blue) ![privacy](https://img.shields.io/badge/data-stays%20in%20your%20browser-brightgreen)
+[![CI](https://github.com/tryonedigitallabsind/whatsapp-link-and-message-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/tryonedigitallabsind/whatsapp-link-and-message-generator/actions) ![license](https://img.shields.io/badge/license-MIT-green)
 
-## What it does
+![Desktop screenshot](docs/screenshot-desktop.png)
 
-- Click-to-chat link (wa.me) with your own pre-filled message
-- Six ready business messages: enquiry, order, appointment, quote, support, follow-up
-- QR code you can print on flyers, menus and shop boards
-- Copy-paste HTML button for your website
-- Checks the number format before you share it
+## Features
 
-## How to use
+- Templates in English, Hindi, Bengali and Nepali, and your own saved templates
+- Indian number clean-up (+91, leading 0, spaces)
+- QR as PNG or SVG, ready HTML button
 
-1. Enter your WhatsApp number (country code is 91 for India).
-2. Pick a template or write your own message.
-3. Copy the link, download the QR, or paste the HTML button on your site.
+## Privacy
 
-Everything runs in your browser. No sign-up, no server, no tracking, and your data is never uploaded.
+Everything runs in your browser. No sign-up, no tracking and no server: what you type is not uploaded. A Content Security Policy blocks the page from making network connections.
+
+## Known limitations
+
+- It does not send messages, and does not check that a number is on WhatsApp.
+- No bulk messaging.
+- Translations have not been reviewed by a professional translator.
+- Not affiliated with or endorsed by WhatsApp or Meta.
 
 ## Run it yourself
 
-Download `index.html` (and `logo.png`, `qrcode.js` if present) into one folder and open `index.html` in any browser.
+No build step. Download the repository and open `index.html`, or host the folder on any static web host.
 
-QR codes use the MIT-licensed [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) library, included as `qrcode.js`.
+## Develop
+
+```bash
+npm install
+npm test                                  # unit tests
+npx playwright install chromium && npm run e2e   # browser tests
+```
+
+`core.js` holds the logic, `app.js` the page behaviour, `style.css` the design.
 
 ## About
 
-Built and maintained by [Tryone Digital Labs](https://www.tryonedigitallabsind.com), a digital growth company in Siliguri, West Bengal: digital marketing, websites, SaaS software, political consulting, PR and branding.
-
-If this tool helps your business, please give the repo a star. Issues and pull requests are welcome.
+Built by [Tryone Digital Labs](https://www.tryonedigitallabsind.com/), Siliguri, West Bengal.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The QR library (`qrcode.js`, Kazuhiko Arase, MIT) keeps its own licence header.
